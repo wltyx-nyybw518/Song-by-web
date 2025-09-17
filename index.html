@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyWeb2项目主页 - 2025140987张三</title>
+    <style>
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .container {
+            text-align: center;
+            background: white;
+            padding: 50px;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            max-width: 600px;
+            margin: 20px;
+        }
+        
+        .title {
+            color: #333;
+            font-size: 36px;
+            margin-bottom: 10px;
+            font-weight: 300;
+        }
+        
+        .subtitle {
+            color: #666;
+            font-size: 18px;
+            margin-bottom: 40px;
+        }
+        
+        .nav-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .nav-card {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            text-decoration: none;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .nav-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+        
+        .nav-title {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .nav-desc {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .info {
+            margin-top: 40px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            color: #666;
+        }
+        
+        .student-info {
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+        
+        .footer {
+            margin-top: 30px;
+            color: #999;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="title">MyWeb2 实验项目</h1>
+        <p class="subtitle">Web前端开发技术课程实验</p>
+        
+        <div class="nav-grid">
+            <a href="jishuyaoqiu.html" class="nav-card">
+                <div class="nav-title">技术要求页面</div>
+                <div class="nav-desc">图文混排的前端开发技术要求</div>
+            </a>
+            
+            <a href="news.html" class="nav-card">
+                <div class="nav-title">新闻资讯页面</div>
+                <div class="nav-desc">响应式技术新闻展示</div>
+            </a>
+        </div>
+        
+        <div class="info">
+            <div class="student-info">
+                <strong>学号：</strong>2025140987
+            </div>
+            <div class="student-info">
+                <strong>姓名：</strong>张三
+            </div>
+            <div class="student-info">
+                <strong>实验内容：</strong>HTML文档结构、图文混排、CSS样式、响应式设计
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>© 2025 Web前端开发技术课程 | 实验项目完成</p>
+        </div>
+    </div>
+</body>
+</html>

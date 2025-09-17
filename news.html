@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>新闻资讯 - 2025140987张三</title>
+    <style>
+        :root {
+            --primary-color: #667eea;
+            --secondary-color: #764ba2;
+            --text-color: #333;
+            --bg-color: #f5f5f5;
+            --card-bg: white;
+            --shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        [data-theme="dark"] {
+            --text-color: #e0e0e0;
+            --bg-color: #1a1a1a;
+            --card-bg: #2d2d2d;
+            --shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            transition: all 0.3s ease;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+
+        .theme-toggle {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: 2px solid rgba(255,255,255,0.3);
+            padding: 10px 15px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            z-index: 10;
+        }
+
+        .theme-toggle:hover {
+            background: rgba(255,255,255,0.3);
+            transform: scale(1.1);
+        }
+
+        .search-container {
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .search-box {
+            padding: 12px 20px;
+            border: 2px solid var(--primary-color);
+            border-radius: 25px;
+            font-size: 16px;
+            width: 300px;
+            background: var(--card-bg);
+            color: var(--text-color);
+            transition: all 0.3s ease;
+        }
+
+        .search-box:focus {
+            outline: none;
+            box-shadow: 0 0 10px rgba(102, 126, 234, 0.3);
+        }
+
+        .filter-tags {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .filter-tag {
+            padding: 8px 16px;
+            border: 2px solid var(--primary-color);
+            border-radius: 20px;
+            background: transparent;
+            color: var(--primary-color);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+
+        .filter-tag.active,
+        .filter-tag:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .header h1 {
+            margin: 0;
+            font-size: 32px;
+            font-weight: 300;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .news-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+        
+        .news-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+        }
+
+        .news-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .news-card:hover::before {
+            left: 100%;
+        }
+
+        .news-card.fade-in {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .loading-spinner {
+            text-align: center;
+            padding: 40px;
+            font-size: 18px;
+            color: var(--primary-color);
+        }
+
+        .news-counter {
+            text-align: center;
+            margin: 20px 0;
+            font-size: 18px;
+            color: var(--primary-color);
+        }
+        
+        .news-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(45deg, #f0f0f0, #e0e0e0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .news-content {
+            padding: 20px;
+        }
+        
+        .news-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+        
+        .news-summary {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.5;
+            margin-bottom: 15px;
+        }
+        
+        .news-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            color: #999;
+        }
+        
+        .news-tag {
+            background: #667eea;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: #666;
+            background: white;
+            margin-top: 50px;
+            border-top: 1px solid #e0e0e0;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <button class="theme-toggle" onclick="toggleTheme()">🌙 切换主题</button>
+        <h1>最新技术资讯</h1>
+    </header>
+    
+    <div class="container">
+        <div class="search-container">
+            <input type="text" class="search-box" placeholder="🔍 搜索技术资讯..." id="searchBox">
+        </div>
+        
+        <div class="filter-tags">
+            <button class="filter-tag active" onclick="filterNews('all')">全部</button>
+            <button class="filter-tag" onclick="filterNews('前端技术')">前端技术</button>
+            <button class="filter-tag" onclick="filterNews('人工智能')">人工智能</button>
+            <button class="filter-tag" onclick="filterNews('CSS技术')">CSS技术</button>
+            <button class="filter-tag" onclick="filterNews('性能优化')">性能优化</button>
+            <button class="filter-tag" onclick="filterNews('TypeScript')">TypeScript</button>
+        </div>
+
+        <div class="news-counter" id="newsCounter">共找到 6 篇技术资讯</div>
+        
+        <div class="news-grid" id="newsGrid">
+            <article class="news-card">
+                <img src="images/xwrs2.png" alt="React 19新闻" style="width: 100%; height: 200px; object-fit: cover;">
+                <div class="news-content">
+                    <h2 class="news-title">React 19正式发布，带来全新并发特性</h2>
+                    <p class="news-summary">
+                        React团队今日宣布React 19正式发布，本次更新带来了全新的并发渲染特性，
+                        大幅提升了应用性能。同时引入了自动批处理优化，减少了不必要的重渲染。
+                    </p>
+                    <div class="news-meta">
+                        <span class="news-tag">前端技术</span>
+                        <span>2025-01-15</span>
+                    </div>
+                </div>
+            </article>
+            
+            <article class="news-card">
+                <img src="images/jiangke.png" alt="AI技术新闻" style="width: 100%; height: 200px; object-fit: cover;">
+                <div class="news-content">
+                    <h2 class="news-title">AI辅助编程工具成为开发者标配</h2>
+                    <p class="news-summary">
+                        最新调查显示，超过85%的开发者现在使用AI辅助编程工具。
+                        GitHub Copilot、ChatGPT等工具显著提高了开发效率，代码质量也有明显提升。
+                    </p>
+                    <div class="news-meta">
+                        <span class="news-tag">人工智能</span>
+                        <span>2025-01-14</span>
+                    </div>
+                </div>
+            </article>
+            
+            <article class="news-card">
+                <img src="images/tian.jpg" alt="CSS技术新闻" style="width: 100%; height: 200px; object-fit: cover;">
+                <div class="news-content">
+                    <h2 class="news-title">CSS Grid布局成为主流选择</h2>
+                    <p class="news-summary">
+                        随着浏览器支持度的提升，CSS Grid布局已成为响应式设计的首选方案。
+                        新的子网格特性让复杂布局变得更加简单直观。
+                    </p>
+                    <div class="news-meta">
+                        <span class="news-tag">CSS技术</span>
+                        <span>2025-01-13</span>
+                    </div>
+                </div>
+            </article>
+            
+            <article class="news-card">
+                <img src="images/shan.jpg" alt="性能优化新闻" style="width: 100%; height: 200px; object-fit: cover;">
+                <div class="news-content">
+                    <h2 class="news-title">Web性能优化新标准发布</h2>
+                    <p class="news-summary">
+                        W3C发布了最新的Web性能优化标准，包括新的Core Web Vitals指标。
+                        这些标准将帮助开发者创建更快速、更流畅的用户体验。
+                    </p>
+                    <div class="news-meta">
+                        <span class="news-tag">性能优化</span>
+                        <span>2025-01-12</span>
+                    </div>
+                </div>
+            </article>
+            
+            <article class="news-card">
+                <img src="images/gou.jpg" alt="TypeScript新闻" style="width: 100%; height: 200px; object-fit: cover;">
+                <div class="news-content">
+                    <h2 class="news-title">TypeScript 5.7版本发布</h2>
+                    <p class="news-summary">
+                        TypeScript 5.7带来了更快的编译速度和更好的类型推断。
+                        新的装饰器语法让元编程变得更加优雅，支持更多的运行时代码生成。
+                    </p>
+                    <div class="news-meta">
+                        <span class="news-tag">TypeScript</span>
+                        <span>2025-01-11</span>
+                    </div>
+                </div>
+            </article>
+            
+            <article class="news-card">
+                <div class="news-image">
+                    <span>安全技术图片</span>
+                </div>
+                <div class="news-content">
+                    <h2 class="news-title">前端安全防护最佳实践指南</h2>
+                    <p class="news-summary">
+                        针对日益增长的前端安全威胁，业界发布了最新的安全防护最佳实践。
+                        包括XSS防护、CSRF防御、内容安全策略等关键安全措施。
+                    </p>
+                    <div class="news-meta">
+                        <span class="news-tag">安全</span>
+                        <span>2025-01-10</span>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </div>
+    
+    <footer class="footer">
+        <p>© 2025 技术资讯平台 | 学号：2025140987 | 姓名：张三</p>
+        <p>Web前端开发技术课程实验项目</p>
+        <p>💡 提示：使用 Ctrl+F 快速搜索，Ctrl+T 切换主题</p>
+    </footer>
+
+    <script>
+        // 主题切换功能
+        function toggleTheme() {
+            const html = document.documentElement;
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            
+            html.setAttribute('data-theme', newTheme);
+            
+            const button = document.querySelector('.theme-toggle');
+            button.textContent = newTheme === 'dark' ? '☀️ 切换主题' : '🌙 切换主题';
+            
+            localStorage.setItem('theme', newTheme);
+        }
+
+        // 加载保存的主题
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+            const button = document.querySelector('.theme-toggle');
+            button.textContent = savedTheme === 'dark' ? '☀️ 切换主题' : '🌙 切换主题';
+            
+            // 添加淡入动画
+            addFadeInAnimation();
+        });
+
+        // 为新闻卡片添加淡入动画
+        function addFadeInAnimation() {
+            const cards = document.querySelectorAll('.news-card');
+            cards.forEach((card, index) => {
+                setTimeout(() => {
+                    card.classList.add('fade-in');
+                }, index * 100);
+            });
+        }
+
+        // 搜索功能
+        const searchBox = document.getElementById('searchBox');
+        const newsGrid = document.getElementById('newsGrid');
+        const newsCounter = document.getElementById('newsCounter');
+        
+        searchBox.addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            filterNewsContent(searchTerm);
+        });
+
+        // 标签过滤功能
+        function filterNews(tag) {
+            const cards = document.querySelectorAll('.news-card');
+            const tags = document.querySelectorAll('.filter-tag');
+            
+            // 更新标签状态
+            tags.forEach(t => t.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            let visibleCount = 0;
+            
+            cards.forEach(card => {
+                const cardTag = card.querySelector('.news-tag').textContent;
+                const title = card.querySelector('.news-title').textContent.toLowerCase();
+                const summary = card.querySelector('.news-summary').textContent.toLowerCase();
+                
+                const matchesTag = tag === 'all' || cardTag === tag;
+                const matchesSearch = title.includes(searchBox.value.toLowerCase()) || 
+                                    summary.includes(searchBox.value.toLowerCase());
+                
+                if (matchesTag && matchesSearch) {
+                    card.style.display = 'block';
+                    card.classList.add('fade-in');
+                    visibleCount++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+            
+            newsCounter.textContent = `共找到 ${visibleCount} 篇技术资讯`;
+        }
+
+        // 内容过滤功能
+        function filterNewsContent(searchTerm) {
+            const cards = document.querySelectorAll('.news-card');
+            const activeTag = document.querySelector('.filter-tag.active').textContent;
+            
+            let visibleCount = 0;
+            
+            cards.forEach(card => {
+                const cardTag = card.querySelector('.news-tag').textContent;
+                const title = card.querySelector('.news-title').textContent.toLowerCase();
+                const summary = card.querySelector('.news-summary').textContent.toLowerCase();
+                
+                const matchesTag = activeTag === '全部' || cardTag === activeTag;
+                const matchesSearch = title.includes(searchTerm) || summary.includes(searchTerm);
+                
+                if (matchesTag && matchesSearch) {
+                    card.style.display = 'block';
+                    visibleCount++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+            
+            newsCounter.textContent = `共找到 ${visibleCount} 篇技术资讯`;
+        }
+
+        // 键盘快捷键
+        document.addEventListener('keydown', function(e) {
+            if (e.ctrlKey && e.key === 'f') {
+                e.preventDefault();
+                searchBox.focus();
+            }
+            if (e.ctrlKey && e.key === 't') {
+                e.preventDefault();
+                toggleTheme();
+            }
+        });
+
+        // 添加卡片点击事件
+        document.querySelectorAll('.news-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const title = this.querySelector('.news-title').textContent;
+                alert(`📰 正在阅读：${title}\n\n这是一个演示功能，实际项目中会跳转到详情页面。`);
+            });
+        });
+
+        // 自动滚动到顶部
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        // 添加回到顶部按钮
+        const backToTopButton = document.createElement('button');
+        backToTopButton.innerHTML = '↑';
+        backToTopButton.style.cssText = `
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 20px;
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        `;
+        document.body.appendChild(backToTopButton);
+
+        window.addEventListener('scroll', function() {
+            if (window.pageYOffset > 300) {
+                backToTopButton.style.opacity = '1';
+            } else {
+                backToTopButton.style.opacity = '0';
+            }
+        });
+
+        backToTopButton.addEventListener('click', scrollToTop);
+    </script>
+</body>
+</html>
